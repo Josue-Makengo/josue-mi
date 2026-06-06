@@ -1,0 +1,397 @@
+/* ==========================================================================
+   MAIN.CSS — Variables, Reset, Base Typography
+   Blog Personnel — Architecture BEM
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Custom Properties (Design Tokens)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette — Light Mode */
+  --color-bg-primary:       #FAFAF8;
+  --color-bg-secondary:     #F2F0EB;
+  --color-bg-card:          #FFFFFF;
+  --color-bg-elevated:      #FFFFFF;
+
+  --color-text-primary:     #1A1814;
+  --color-text-secondary:   #4A4540;
+  --color-text-muted:       #8C8480;
+  --color-text-inverse:     #FAFAF8;
+
+  --color-accent-primary:   #C8622A;   /* Terracotta chaud */
+  --color-accent-secondary: #2A6BC8;   /* Bleu éditorial */
+  --color-accent-tertiary:  #6B8C2A;   /* Vert olive */
+  --color-accent-warm:      #E8A855;   /* Ambre */
+
+  --color-border:           #E2DED8;
+  --color-border-strong:    #C8C4BE;
+  --color-shadow:           rgba(26, 24, 20, 0.08);
+  --color-shadow-strong:    rgba(26, 24, 20, 0.16);
+  --color-overlay:          rgba(26, 24, 20, 0.6);
+
+  /* Category Colors */
+  --color-cat-article:      #C8622A;
+  --color-cat-technology:   #2A6BC8;
+  --color-cat-course:       #6B8C2A;
+
+  /* Typography */
+  --font-display:   'Playfair Display', Georgia, serif;
+  --font-body:      'Source Serif 4', Georgia, serif;
+  --font-ui:        'DM Sans', system-ui, sans-serif;
+  --font-mono:      'JetBrains Mono', 'Fira Code', monospace;
+
+  --text-xs:    0.75rem;    /* 12px */
+  --text-sm:    0.875rem;   /* 14px */
+  --text-base:  1rem;       /* 16px */
+  --text-md:    1.125rem;   /* 18px */
+  --text-lg:    1.25rem;    /* 20px */
+  --text-xl:    1.5rem;     /* 24px */
+  --text-2xl:   1.875rem;   /* 30px */
+  --text-3xl:   2.25rem;    /* 36px */
+  --text-4xl:   3rem;       /* 48px */
+  --text-5xl:   3.75rem;    /* 60px */
+  --text-6xl:   4.5rem;     /* 72px */
+
+  --leading-tight:    1.2;
+  --leading-snug:     1.35;
+  --leading-normal:   1.6;
+  --leading-relaxed:  1.75;
+  --leading-loose:    2;
+
+  --tracking-tight:   -0.03em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.05em;
+  --tracking-wider:   0.1em;
+  --tracking-widest:  0.15em;
+
+  /* Spacing */
+  --space-1:   0.25rem;
+  --space-2:   0.5rem;
+  --space-3:   0.75rem;
+  --space-4:   1rem;
+  --space-5:   1.25rem;
+  --space-6:   1.5rem;
+  --space-8:   2rem;
+  --space-10:  2.5rem;
+  --space-12:  3rem;
+  --space-16:  4rem;
+  --space-20:  5rem;
+  --space-24:  6rem;
+  --space-32:  8rem;
+
+  /* Layout */
+  --container-sm:    640px;
+  --container-md:    768px;
+  --container-lg:    1024px;
+  --container-xl:    1280px;
+  --container-2xl:   1440px;
+
+  --navbar-height:   72px;
+  --sidebar-width:   260px;
+
+  /* Border Radius */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm:   0 1px 3px var(--color-shadow);
+  --shadow-md:   0 4px 12px var(--color-shadow);
+  --shadow-lg:   0 8px 32px var(--color-shadow);
+  --shadow-xl:   0 16px 48px var(--color-shadow-strong);
+
+  /* Transitions */
+  --transition-fast:    150ms ease;
+  --transition-base:    250ms ease;
+  --transition-slow:    400ms ease;
+  --transition-smooth:  600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Z-index layers */
+  --z-base:       1;
+  --z-raised:     10;
+  --z-dropdown:   100;
+  --z-sticky:     200;
+  --z-overlay:    300;
+  --z-modal:      400;
+  --z-toast:      500;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --color-bg-primary:       #111109;
+  --color-bg-secondary:     #1A1914;
+  --color-bg-card:          #1E1D18;
+  --color-bg-elevated:      #252420;
+
+  --color-text-primary:     #F0EDE8;
+  --color-text-secondary:   #C0BCB5;
+  --color-text-muted:       #7A7570;
+
+  --color-accent-primary:   #E07840;
+  --color-accent-warm:      #F0BC6A;
+
+  --color-border:           #2A2820;
+  --color-border-strong:    #3A3830;
+  --color-shadow:           rgba(0, 0, 0, 0.3);
+  --color-shadow-strong:    rgba(0, 0, 0, 0.5);
+  --color-overlay:          rgba(0, 0, 0, 0.7);
+}
+
+/* --------------------------------------------------------------------------
+   2. CSS Reset
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, video, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 700;
+}
+
+p {
+  line-height: var(--leading-relaxed);
+}
+
+/* --------------------------------------------------------------------------
+   3. Base Typographic Scale
+   -------------------------------------------------------------------------- */
+.text--display {
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-3xl), 5vw, var(--text-6xl));
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.text--heading-1 {
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-2xl), 3.5vw, var(--text-4xl));
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+
+.text--heading-2 {
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-xl), 2.5vw, var(--text-3xl));
+  font-weight: 700;
+}
+
+.text--heading-3 {
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-lg), 2vw, var(--text-2xl));
+  font-weight: 600;
+}
+
+.text--ui {
+  font-family: var(--font-ui);
+}
+
+.text--mono {
+  font-family: var(--font-mono);
+}
+
+.text--label {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   4. Layout Containers
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+.container--sm  { max-width: var(--container-sm); }
+.container--md  { max-width: var(--container-md); }
+.container--lg  { max-width: var(--container-lg); }
+.container--2xl { max-width: var(--container-2xl); }
+
+/* --------------------------------------------------------------------------
+   5. Focus Styles (Accessibility)
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   6. Selection
+   -------------------------------------------------------------------------- */
+::selection {
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-inverse);
+}
+
+/* --------------------------------------------------------------------------
+   7. Scrollbar
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: var(--color-bg-secondary); }
+::-webkit-scrollbar-thumb  {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* --------------------------------------------------------------------------
+   8. Skip to Content (Accessibility)
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: var(--z-modal);
+  padding: var(--space-3) var(--space-6);
+  background: var(--color-accent-primary);
+  color: var(--color-text-inverse);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transform: translateY(-120%);
+  transition: transform var(--transition-base);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   9. Screen Reader Only
+   -------------------------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   10. Animations — Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes progressBar {
+  from { transform: scaleX(0); }
+}
+
+/* --------------------------------------------------------------------------
+   11. Animation Utility Classes
+   -------------------------------------------------------------------------- */
+.animate--fade-in     { animation: fadeIn var(--transition-slow) ease both; }
+.animate--fade-in-up  { animation: fadeInUp var(--transition-smooth) ease both; }
+.animate--scale-in    { animation: scaleIn var(--transition-slow) ease both; }
+
+.delay--100 { animation-delay: 100ms; }
+.delay--200 { animation-delay: 200ms; }
+.delay--300 { animation-delay: 300ms; }
+.delay--400 { animation-delay: 400ms; }
+.delay--500 { animation-delay: 500ms; }
+.delay--600 { animation-delay: 600ms; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}

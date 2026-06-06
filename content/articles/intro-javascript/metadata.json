@@ -1,0 +1,35 @@
+{
+  "id": "intro-javascript-2024",
+  "title": "JavaScript en 2024 : Ce que tout développeur doit savoir",
+  "slug": "intro-javascript",
+  "category": "article",
+  "excerpt": "De ES2024 aux nouvelles API du navigateur, plongez dans les fonctionnalités modernes qui transforment la façon d'écrire du JavaScript professionnel.",
+  "cover": "cover/js-2024.jpg",
+  "author": {
+    "name": "Alex Moreau",
+    "avatar": "../../../assets/images/avatars/alex.jpg",
+    "url": "../../../about.html"
+  },
+  "dates": {
+    "published": "2024-05-18T10:00:00+02:00",
+    "updated": "2024-05-18T10:00:00+02:00"
+  },
+  "readTime": 8,
+  "tags": ["JavaScript", "ES2024", "Performance", "Web APIs"],
+  "stats": {
+    "views": 4821,
+    "likes": 312,
+    "bookmarks": 89,
+    "comments": 47
+  },
+  "featured": true,
+  "isNew": true,
+  "toc": [
+    { "id": "nouveautes-es2024",   "label": "Les nouveautés ES2024",       "level": 2 },
+    { "id": "promise-withresolvers","label": "Promise.withResolvers()",     "level": 2 },
+    { "id": "temporal-api",         "label": "L'API Temporal arrive",       "level": 2 },
+    { "id": "performance-patterns", "label": "Patterns de performance",     "level": 2 },
+    { "id": "scheduler-api",        "label": "L'API Scheduler",             "level": 3 },
+    { "id": "conclusion",           "label": "Conclusion",                  "level": 2 }
+  ]
+}

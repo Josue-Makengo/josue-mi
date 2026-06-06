@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>À propos — Alex Moreau</title>
+  <meta name="description" content="Développeur Frontend passionné, je partage mes connaissances à travers des articles, des analyses tech et des cours pratiques.">
+  <meta name="author" content="Josue Makengo">
+  <link rel="canonical" href="https://josuemakengo.dev/about.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="profile">
+  <meta property="og:title"       content="À propos — Alex Moreau">
+  <meta property="og:description" content="Développeur Frontend passionné partageant ses connaissances sur le web moderne.">
+  <meta property="og:url"         content="https://josuemakengo.dev/about.html">
+  <meta property="og:image"       content="https://josuemakengo.dev/assets/images/og-about.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/utilities.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+
+  <!-- Données structurées -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Josue Makengo",
+    "url": "https://josuemakengo.dev/about.html",
+    "jobTitle": "Développeur Frontend Senior",
+    "sameAs": [
+      "https://github.com/josuemakengo",
+      "https://linkedin.com/in/josuemakengo",
+      "https://twitter.com/josuemakengo_dev"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- NAVBAR -->
+  <header class="navbar" role="banner">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Alex Moreau — Accueil">
+        Alex<span>.</span>dev
+      </a>
+      <nav class="navbar__nav" aria-label="Navigation principale">
+        <a href="index.html"    class="navbar__link">Accueil</a>
+        <a href="about.html"    class="navbar__link navbar__link--active" aria-current="page">À propos</a>
+        <a href="index.html#publications" class="navbar__link">Articles</a>
+        <a href="index.html#publications" class="navbar__link">Technologies</a>
+        <a href="index.html#publications" class="navbar__link">Cours</a>
+      </nav>
+      <div class="navbar__actions">
+        <button class="navbar__btn" data-search-toggle aria-label="Rechercher">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+        <button class="theme-toggle" data-theme-toggle aria-label="Changer de thème" aria-pressed="false">
+          <i class="fa-solid fa-sun theme-toggle__sun"   aria-hidden="true"></i>
+          <i class="fa-solid fa-moon theme-toggle__moon" aria-hidden="true"></i>
+        </button>
+        <button class="navbar__toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="navbar__toggle-bar" aria-hidden="true"></span>
+          <span class="navbar__toggle-bar" aria-hidden="true"></span>
+          <span class="navbar__toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="navbar__mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav class="navbar__mobile-nav" aria-label="Navigation mobile">
+        <a href="index.html"    class="navbar__mobile-link">Accueil</a>
+        <a href="about.html"    class="navbar__mobile-link">À propos</a>
+        <a href="index.html#publications" class="navbar__mobile-link">Publications</a>
+      </nav>
+      <div class="navbar__mobile-actions">
+        <button class="btn btn--outline" data-search-toggle style="flex:1">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Rechercher
+        </button>
+        <button class="theme-toggle" data-theme-toggle aria-label="Changer de thème">
+          <i class="fa-solid fa-sun theme-toggle__sun"   aria-hidden="true"></i>
+          <i class="fa-solid fa-moon theme-toggle__moon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" role="dialog" aria-label="Recherche" aria-hidden="true">
+    <div class="search-overlay__box">
+      <div class="search-overlay__input-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-overlay__icon" aria-hidden="true"></i>
+        <input type="search" class="search-overlay__input" placeholder="Rechercher un article…"
+               autocomplete="off" aria-label="Rechercher">
+        <button class="search-overlay__close" aria-label="Fermer">Échap</button>
+      </div>
+      <div class="search-overlay__results" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main id="main-content" class="about-page">
+
+    <!-- HERO ABOUT -->
+    <section class="about-hero container" aria-labelledby="about-name">
+      <!-- Avatar placeholder (remplacer par vraie image) -->
+      <div class="about-avatar" style="
+        width:140px; height:140px; border-radius:50%;
+        background:linear-gradient(135deg, #C8622A, #E8A855);
+        display:flex; align-items:center; justify-content:center;
+        font-family:var(--font-display); font-size:3rem; font-weight:700;
+        color:white; margin-inline:auto; margin-bottom:var(--space-6);
+        border:4px solid var(--color-bg-primary);
+        box-shadow:0 0 0 2px var(--color-border), var(--shadow-lg);"
+        role="img" aria-label="Photo d'Alex Moreau">
+        JM
+      </div>
+
+      <h1 id="about-name" class="about-name">Josue Makengo</h1>
+      <p class="about-role">Développeur Frontend &amp; Formateur Web</p>
+
+      <p class="about-bio">
+        Passionné par le web depuis plus de 2ans, je partage ici mes expériences,
+        mes découvertes et mes apprentissages. Mon objectif : rendre la technologie
+        accessible à tous, des débutants aux développeurs expérimentés.
+      </p>
+
+      <div class="about-social" aria-label="Réseaux sociaux">
+        <a href="https://github.com/" class="about-social__link" target="_blank" rel="noopener"
+           aria-label="Profil GitHub">
+          <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+        </a>
+        <a href="https://linkedin.com/" class="about-social__link" target="_blank" rel="noopener"
+           aria-label="Profil LinkedIn">
+          <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn
+        </a>
+        <a href="https://twitter.com/" class="about-social__link" target="_blank" rel="noopener"
+           aria-label="Profil X (Twitter)">
+          <i class="fa-brands fa-x-twitter" aria-hidden="true"></i> Twitter
+        </a>
+        <a href="https://facebook.com/" class="about-social__link" target="_blank" rel="noopener"
+           aria-label="Page Facebook">
+          <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> Facebook
+        </a>
+      </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="container"><div class="divider"></div></div>
+
+    <!-- SKILLS -->
+    <section class="skills-section" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__left">
+            <span class="section-header__eyebrow">Expertise</span>
+            <h2 id="skills-title" class="section-header__title">Compétences techniques</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid" role="list" aria-label="Compétences maîtrisées">
+
+          <div class="skill-card" role="listitem">
+            <span class="skill-card__icon" aria-hidden="true" > <i class="fa-brands fa-html5"></i>🌐</span>
+            <span class="skill-card__name">HTML5</span>
+          </div>
+
+          <div class="skill-card" role="listitem">
+            <span class="skill-card__icon" aria-hidden="true">🎨</span>
+            <span class="skill-card__name">CSS3</span>
+          </div>
+
+          <div class="skill-card" role="listitem">
+            <span class="skill-card__icon" aria-hidden="true">⚡</span>
+            <span class="skill-card__name">JavaScript</span>
+          </div>
+
+          <div class="skill-card" role="listitem">
+            <span class="skill-card__icon" aria-hidden="true">⚛️</span>
+            <span class="skill-card__name">React</span>
+          </div>
+
+
+          <div class="skill-card" role="listitem">
+            <span class="skill-card__icon" aria-hidden="true">🔧</span>
+            <span class="skill-card__name">Git</span>
+          </div>
+
+
+          <div class="skill-card" role="listitem">
+            <span class="skill-card__icon" aria-hidden="true">♿</span>
+            <span class="skill-card__name">WCAG / a11y</span>
+          </div>
+
+          <div class="skill-card" role="listitem">
+            <span class="skill-card__icon" aria-hidden="true">🔍</span>
+            <span class="skill-card__name">SEO</span>
+          </div>
+
+          <div class="skill-card" role="listitem">
+            <span class="skill-card__icon" aria-hidden="true">🚀</span>
+            <span class="skill-card__name">Performance</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE / PARCOURS -->
+    <section class="timeline container" aria-labelledby="timeline-title">
+      <div class="section-header" style="text-align:center; justify-content:center">
+        <div class="section-header__left" style="align-items:center">
+          <span class="section-header__eyebrow">Parcours</span>
+          <h2 id="timeline-title" class="section-header__title">Mon histoire</h2>
+        </div>
+      </div>
+
+      <ol class="timeline__list" aria-label="Parcours professionnel">
+
+        <li class="timeline__item">
+          <div class="timeline__dot" aria-hidden="true">🎓</div>
+          <div class="timeline__content">
+            <p class="timeline__year">2023</p>
+            <h3 class="timeline__title">Formation des Bases du developpement web</h3>
+            <p class="timeline__desc">
+              Avec les orientations d'un grand frère, j'ai commencer l'apprentissage des notios de bases du dévéloppement web
+              avec quelques cours gratuits de openclassroom.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline__item">
+          <div class="timeline__dot" aria-hidden="true">💼</div>
+          <div class="timeline__content">
+            <p class="timeline__year">2025 — 2026</p>
+            <h3 class="timeline__title">Développeur Frontend </h3>
+            <p class="timeline__desc">
+              En recherche d'opportunités de travail, et continue à créé des projets concret front-end.
+            </p>
+          </div>
+        </li>
+
+        <!-- <li class="timeline__item">
+          <div class="timeline__dot" aria-hidden="true">🚀</div>
+          <div class="timeline__content">
+            <p class="timeline__year">2020 — 2022</p>
+            <h3 class="timeline__title">Lead Developer chez TechCorp</h3>
+            <p class="timeline__desc">
+              Architecture frontend d'une plateforme SaaS utilisée par 50 000+ entreprises.
+              Introduction du testing e2e, performance monitoring et CI/CD avancé.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline__item">
+          <div class="timeline__dot" aria-hidden="true">✍️</div>
+          <div class="timeline__content">
+            <p class="timeline__year">2022 — aujourd'hui</p>
+            <h3 class="timeline__title">Indépendant &amp; Auteur</h3>
+            <p class="timeline__desc">
+              Consultant freelance, formateur et créateur de ce blog. Je partage mes connaissances
+              avec la communauté des développeurs francophones.
+            </p>
+          </div>
+        </li> -->
+
+      </ol>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="container mt-16 mb-24" aria-labelledby="about-newsletter-title">
+      <div class="newsletter">
+        <div class="newsletter__content">
+          <span class="newsletter__icon" aria-hidden="true">✉️</span>
+          <h2 id="about-newsletter-title" class="newsletter__title">Suivez mes publications</h2>
+          <p class="newsletter__subtitle">
+            Rejoignez les lecteurs qui reçoivent chaque semaine les meilleures ressources web.
+          </p>
+          <div data-newsletter-form>
+            <div class="newsletter__form">
+              <label for="about-newsletter-email" class="sr-only">Adresse email</label>
+              <input
+                id="about-newsletter-email"
+                type="email"
+                class="newsletter__input"
+                placeholder="votre@email.fr"
+                autocomplete="email"
+                aria-required="true"
+              >
+              <button type="button" class="newsletter__submit">S'abonner</button>
+            </div>
+            <p class="newsletter__error" role="alert" aria-live="assertive"></p>
+            <p class="newsletter__success" aria-live="polite" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__brand-name">Josue<span>.</span>dev</p>
+          <p class="footer__brand-desc">
+            Blog dédié au développement web moderne, aux technologies émergentes et à l'apprentissage.
+          </p>
+          <div class="footer__social" aria-label="Réseaux sociaux">
+            <a href="https://github.com/"   class="footer__social-link" aria-label="GitHub"   target="_blank" rel="noopener"><i class="fa-brands fa-github"     aria-hidden="true"></i></a>
+            <a href="https://linkedin.com/" class="footer__social-link" aria-label="LinkedIn"  target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://twitter.com/"  class="footer__social-link" aria-label="Twitter"   target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"  aria-hidden="true"></i></a>
+            <a href="https://facebook.com/" class="footer__social-link" aria-label="Facebook"  target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div>
+          <p class="footer__col-title">Contenu</p>
+          <ul class="footer__links">
+            <li><a href="index.html#publications" class="footer__link">Publications</a></li>
+            <li><a href="about.html"              class="footer__link">À propos</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__col-title">Contact</p>
+          <ul class="footer__links">
+            <li><a href="mailto:josmakengim@gmail.com" class="footer__link">josmakengim@gmail.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__col-title">Légal</p>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Confidentialité</a></li>
+            <li><a href="#" class="footer__link">Mentions légales</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2024 <span>Josue Makengo</span>. Tous droits réservés.</p>
+        <nav class="footer__bottom-links" aria-label="Liens légaux">
+          <a href="#" class="footer__bottom-link">Confidentialité</a>
+          <a href="#" class="footer__bottom-link">Mentions légales</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Retour en haut de page">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <div class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

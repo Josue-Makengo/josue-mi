@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Josue - Makengo — Blog Dev Web, Tech & Formation</title>
+  <meta name="description" content="Explorez des articles approfondis sur le développement web, les dernières technologies et des cours complets pour progresser en tant que développeur.">
+  <meta name="author" content="Josue Makengo">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://josuemakengo.dev/">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Josue Makengo — Blog Dev Web, Tech & Formation">
+  <meta property="og:description" content="Explorez des articles approfondis sur le développement web, les dernières technologies et des cours complets pour progresser.">
+  <meta property="og:url"         content="https://josuemakengo.dev/">
+  <meta property="og:image"       content="https://josuemakengo.dev/assets/images/og-image.jpg">
+  <meta property="og:locale"      content="fr_FR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:site"        content="@josuemakengo_dev">
+  <meta name="twitter:title"       content="Josue Makengo — Blog Dev Web">
+  <meta name="twitter:description" content="Articles, technologies et cours sur le développement web.">
+  <meta name="twitter:image"       content="https://josuemakengo.dev/assets/images/og-image.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/utilities.css">
+  <link rel="stylesheet" href="assets/css//pages.css">
+
+  <!-- Données structurées -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Josue Makengo — Blog Dev Web",
+    "description": "Articles, technologies et cours sur le développement web.",
+    "url": "https://josuemakengo.dev/",
+    "author": {
+      "@type": "Person",
+      "name": "Josue Makengo",
+      "url": "https://josuemakengo.dev/about.html"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Skip link accessibilité -->
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header class="navbar" role="banner">
+    <div class="container navbar__inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="navbar__logo" aria-label="Alex Moreau — Accueil">
+        Josue<span>.</span>dev
+      </a>
+
+      <!-- Navigation principale -->
+      <nav class="navbar__nav" aria-label="Navigation principale">
+        <a href="index.html"        class="navbar__link navbar__link--active" aria-current="page">Accueil</a>
+        <a href="about.html"        class="navbar__link">À propos</a>
+        <a href="#articles"         class="navbar__link">Articles</a>
+        <a href="#technologies"     class="navbar__link">Technologies</a>
+        <a href="#courses"          class="navbar__link">Cours</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="navbar__actions">
+        <!-- Recherche -->
+        <button class="navbar__btn"
+                data-search-toggle
+                aria-label="Ouvrir la recherche (Ctrl+K)"
+                title="Rechercher (Ctrl+K)">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+
+        <!-- Thème -->
+        <button class="theme-toggle"
+                data-theme-toggle
+                aria-label="Passer en mode sombre"
+                aria-pressed="false">
+          <i class="fa-solid fa-sun theme-toggle__sun"   aria-hidden="true"></i>
+          <i class="fa-solid fa-moon theme-toggle__moon" aria-hidden="true"></i>
+        </button>
+
+        <!-- Menu mobile toggle -->
+        <button class="navbar__toggle"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu">
+          <span class="navbar__toggle-bar" aria-hidden="true"></span>
+          <span class="navbar__toggle-bar" aria-hidden="true"></span>
+          <span class="navbar__toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile -->
+    <div class="navbar__mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav class="navbar__mobile-nav" aria-label="Navigation mobile">
+        <a href="index.html"    class="navbar__mobile-link">Accueil</a>
+        <a href="about.html"    class="navbar__mobile-link">À propos</a>
+        <a href="#articles"     class="navbar__mobile-link">Articles</a>
+        <a href="#technologies" class="navbar__mobile-link">Technologies</a>
+        <a href="#courses"      class="navbar__mobile-link">Cours</a>
+      </nav>
+      <div class="navbar__mobile-actions">
+        <button class="btn btn--outline" data-search-toggle style="flex:1">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Rechercher
+        </button>
+        <button class="theme-toggle" data-theme-toggle aria-label="Changer de thème">
+          <i class="fa-solid fa-sun theme-toggle__sun"   aria-hidden="true"></i>
+          <i class="fa-solid fa-moon theme-toggle__moon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SEARCH OVERLAY
+       ============================================================ -->
+  <div class="search-overlay" role="dialog" aria-label="Recherche" aria-hidden="true">
+    <div class="search-overlay__box">
+      <div class="search-overlay__input-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-overlay__icon" aria-hidden="true"></i>
+        <input
+          type="search"
+          class="search-overlay__input"
+          placeholder="Rechercher un article, une technologie…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Rechercher"
+          role="combobox"
+          aria-expanded="true"
+          aria-haspopup="listbox"
+          aria-autocomplete="list"
+        >
+        <button class="search-overlay__close" aria-label="Fermer la recherche">Échap</button>
+      </div>
+      <div class="search-overlay__results" role="listbox" aria-label="Résultats"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__bg-circle hero__bg-circle--1"></div>
+        <div class="hero__bg-circle hero__bg-circle--2"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero__content">
+          <div class="hero__eyebrow">
+            <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+            Blog · Développement Web · Technologie
+          </div>
+
+          <h1 id="hero-title" class="hero__title">
+            Apprendre, créer<br>
+            et partager le <span class="hero__title-highlight">code</span>
+          </h1>
+
+          <p class="hero__subtitle">
+            Des articles approfondis, des analyses tech et des cours
+            pour progresser en développement web — écrits avec passion,
+            lus avec curiosité.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#publications" class="btn btn--primary btn--lg">
+              <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+              Découvrir les publications
+            </a>
+            <a href="about.html" class="btn btn--outline btn--lg">
+              À propos de moi
+            </a>
+          </div>
+
+          <div class="hero__stats" aria-label="Statistiques du blog">
+            <div class="hero__stat">
+              <span class="hero__stat-value">6+</span>
+              <span class="hero__stat-label">Publications</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-value">12+</span>
+              <span class="hero__stat-label">Lecteurs</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-value">3</span>
+              <span class="hero__stat-label">Catégories</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="publications-section" aria-labelledby="publications-title">
+      <div class="container">
+
+        <!-- En-tête de section -->
+        <div class="section-header">
+          <div class="section-header__left">
+            <span class="section-header__eyebrow">Toutes les publications</span>
+            <h2 id="publications-title" class="section-header__title">
+              Explorez le contenu
+            </h2>
+          </div>
+        </div>
+
+        <!-- Contrôles : Recherche + Filtres -->
+        <div class="publications-controls">
+
+          <!-- Barre de recherche -->
+          <div class="search-bar" role="search">
+            <i class="fa-solid fa-magnifying-glass search-bar__icon" aria-hidden="true"></i>
+            <input
+              type="search"
+              class="search-bar__input"
+              placeholder="Rechercher…"
+              aria-label="Rechercher dans les publications"
+              autocomplete="off"
+            >
+            <button class="search-bar__clear" aria-label="Effacer la recherche">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- Filtres -->
+          <div class="filter-bar" role="group" aria-label="Filtrer par catégorie">
+            <button class="filter-bar__btn filter-bar__btn--active"
+                    data-filter="all"
+                    aria-pressed="true">
+              <i class="fa-solid fa-grip" aria-hidden="true"></i> Tous
+            </button>
+            <button class="filter-bar__btn" data-filter="article" aria-pressed="false">
+              <i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Articles
+            </button>
+            <button class="filter-bar__btn" data-filter="technology" aria-pressed="false">
+              <i class="fa-solid fa-microchip" aria-hidden="true"></i> Technologies
+            </button>
+            <button class="filter-bar__btn" data-filter="course" aria-pressed="false">
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Cours
+            </button>
+          </div>
+
+          <!-- Compteur de résultats -->
+          <p class="text-muted font-ui" style="font-size:var(--text-sm)" aria-live="polite">
+            <span data-results-count>6 publications</span>
+          </p>
+        </div>
+
+        <!-- Grille des publications (remplie par JS) -->
+        <div class="publications-grid" role="feed" aria-label="Liste des publications" aria-busy="false">
+          <!-- Rendu dynamique via filter.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="container mt-24" aria-labelledby="newsletter-title">
+      <div class="newsletter">
+        <div class="newsletter__content">
+          <span class="newsletter__icon" aria-hidden="true">✉️</span>
+          <h2 id="newsletter-title" class="newsletter__title">
+            Restez à la page
+          </h2>
+          <p class="newsletter__subtitle">
+            Recevez les nouvelles publications directement dans votre boîte mail.
+            Pas de spam, uniquement du contenu de qualité — une fois par semaine.
+          </p>
+
+          <div data-newsletter-form>
+            <div class="newsletter__form">
+              <label for="newsletter-email" class="sr-only">Adresse email</label>
+              <input
+                id="newsletter-email"
+                type="email"
+                class="newsletter__input"
+                placeholder="votre@email.fr"
+                autocomplete="email"
+                aria-required="true"
+                aria-invalid="false"
+              >
+              <button type="button" class="newsletter__submit">
+                S'abonner
+              </button>
+            </div>
+            <p id="newsletter-error" class="newsletter__error" role="alert" aria-live="assertive"></p>
+            <p class="newsletter__success" aria-live="polite" role="status"></p>
+          </div>
+
+          <p class="text-center font-ui mt-4" style="font-size:var(--text-xs);color:rgba(255,255,255,0.5)">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Vos données restent confidentielles. Désabonnement en un clic.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+
+        <!-- Brand -->
+        <div>
+          <p class="footer__brand-name">Josue<span>.</span>dev</p>
+          <p class="footer__brand-desc">
+            Un blog dédié au développement web moderne, aux technologies émergentes
+            et à l'apprentissage continu.
+          </p>
+          <div class="footer__social" aria-label="Réseaux sociaux">
+            <a href="https://github.com/" class="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+            <a href="https://linkedin.com/" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a href="https://twitter.com/" class="footer__social-link" aria-label="X (Twitter)" target="_blank" rel="noopener">
+              <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            </a>
+            <a href="https://facebook.com/" class="footer__social-link" aria-label="Facebook" target="_blank" rel="noopener">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Catégories -->
+        <div>
+          <p class="footer__col-title">Contenu</p>
+          <ul class="footer__links">
+            <li><a href="#publications" class="footer__link">Toutes les publications</a></li>
+            <li><a href="#articles"     class="footer__link">Articles</a></li>
+            <li><a href="#technologies" class="footer__link">Technologies</a></li>
+            <li><a href="#courses"      class="footer__link">Cours</a></li>
+          </ul>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <p class="footer__col-title">Navigation</p>
+          <ul class="footer__links">
+            <li><a href="index.html" class="footer__link">Accueil</a></li>
+            <li><a href="about.html" class="footer__link">À propos</a></li>
+            <li><a href="#newsletter-title" class="footer__link">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <p class="footer__col-title">Contact</p>
+          <ul class="footer__links">
+            <li><a href="mailto:josmakengim@gmail.com" class="footer__link">josmakengim@gmail.com</a></li>
+            <li><a href="https://github.com/" class="footer__link" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer__bottom">
+        <p class="footer__copy">
+          © 2026 <span>Josue Makengo</span>. Tous droits réservés.
+          Fait avec <span aria-label="amour">❤️</span>
+        </p>
+        <nav class="footer__bottom-links" aria-label="Liens légaux">
+          <a href="#" class="footer__bottom-link">Confidentialité</a>
+          <a href="#" class="footer__bottom-link">Mentions légales</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" aria-label="Retour en haut de page">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- JS — module -->
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

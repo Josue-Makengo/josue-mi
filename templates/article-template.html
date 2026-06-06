@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- =====================================================
+       REMPLACER les valeurs entre [[DOUBLE CROCHETS]]
+       ===================================================== -->
+
+  <title>[[TITRE_ARTICLE]] — Alex Moreau</title>
+  <meta name="description" content="[[DESCRIPTION_META]]">
+  <meta name="author" content="Alex Moreau">
+  <link rel="canonical" href="https://alexmoreau.dev/content/[[CATEGORIE]]/[[SLUG]]/">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="article">
+  <meta property="og:title"       content="[[TITRE_ARTICLE]]">
+  <meta property="og:description" content="[[DESCRIPTION_META]]">
+  <meta property="og:url"         content="https://alexmoreau.dev/content/[[CATEGORIE]]/[[SLUG]]/">
+  <meta property="og:image"       content="https://alexmoreau.dev/content/[[CATEGORIE]]/[[SLUG]]/cover/cover.jpg">
+  <meta property="article:published_time" content="[[DATE_ISO]]">
+  <meta property="article:author"         content="Alex Moreau">
+  <!-- Ajouter autant de tags que nécessaire -->
+  <meta property="article:tag" content="[[TAG_1]]">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../../../assets/icons/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/components.css">
+  <link rel="stylesheet" href="../../../assets/css/utilities.css">
+  <link rel="stylesheet" href="../../../assets/css/pages.css">
+
+  <!-- Données structurées -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "[[TITRE_ARTICLE]]",
+    "description": "[[DESCRIPTION_META]]",
+    "image": "https://alexmoreau.dev/content/[[CATEGORIE]]/[[SLUG]]/cover/cover.jpg",
+    "datePublished": "[[DATE_ISO]]",
+    "author": {
+      "@type": "Person",
+      "name": "Alex Moreau",
+      "url": "https://alexmoreau.dev/about.html"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Alex Moreau",
+      "url": "https://alexmoreau.dev/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- Barre de progression -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar navbar--scrolled" role="banner">
+    <div class="container navbar__inner">
+      <a href="../../../index.html" class="navbar__logo" aria-label="Alex Moreau — Accueil">
+        Alex<span>.</span>dev
+      </a>
+      <nav class="navbar__nav" aria-label="Navigation principale">
+        <a href="../../../index.html"  class="navbar__link">Accueil</a>
+        <a href="../../../about.html"  class="navbar__link">À propos</a>
+        <a href="../../../index.html#publications" class="navbar__link">Articles</a>
+        <a href="../../../index.html#publications" class="navbar__link">Technologies</a>
+        <a href="../../../index.html#publications" class="navbar__link">Cours</a>
+      </nav>
+      <div class="navbar__actions">
+        <button class="navbar__btn" data-search-toggle aria-label="Rechercher">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+        <button class="theme-toggle" data-theme-toggle aria-label="Changer de thème" aria-pressed="false">
+          <i class="fa-solid fa-sun theme-toggle__sun"   aria-hidden="true"></i>
+          <i class="fa-solid fa-moon theme-toggle__moon" aria-hidden="true"></i>
+        </button>
+        <button class="navbar__toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="navbar__toggle-bar" aria-hidden="true"></span>
+          <span class="navbar__toggle-bar" aria-hidden="true"></span>
+          <span class="navbar__toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="navbar__mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav class="navbar__mobile-nav" aria-label="Navigation mobile">
+        <a href="../../../index.html"  class="navbar__mobile-link">Accueil</a>
+        <a href="../../../about.html"  class="navbar__mobile-link">À propos</a>
+        <a href="../../../index.html#publications" class="navbar__mobile-link">Publications</a>
+      </nav>
+      <div class="navbar__mobile-actions">
+        <button class="btn btn--outline" data-search-toggle style="flex:1">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Rechercher
+        </button>
+        <button class="theme-toggle" data-theme-toggle aria-label="Changer de thème">
+          <i class="fa-solid fa-sun theme-toggle__sun"   aria-hidden="true"></i>
+          <i class="fa-solid fa-moon theme-toggle__moon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" role="dialog" aria-label="Recherche" aria-hidden="true">
+    <div class="search-overlay__box">
+      <div class="search-overlay__input-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-overlay__icon" aria-hidden="true"></i>
+        <input type="search" class="search-overlay__input" placeholder="Rechercher un article…"
+               autocomplete="off" aria-label="Rechercher">
+        <button class="search-overlay__close" aria-label="Fermer">Échap</button>
+      </div>
+      <div class="search-overlay__results" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main id="main-content" class="article-page">
+
+    <!-- HERO -->
+    <header class="article-hero">
+      <div class="container container--md">
+
+        <div class="article-hero__meta">
+          <!--
+            Choisir le badge selon la catégorie :
+            article     → badge--article     + fa-pen-nib       + "Article"
+            technology  → badge--technology  + fa-microchip     + "Technologie"
+            course      → badge--course      + fa-graduation-cap + "Cours"
+          -->
+          <span class="badge badge--[[CATEGORIE_CLASSE]]">
+            <i class="fa-solid [[CATEGORIE_ICONE]]" aria-hidden="true"></i>
+            [[CATEGORIE_LABEL]]
+          </span>
+          <!-- Optionnel : <span class="badge badge--new">Nouveau</span> -->
+        </div>
+
+        <h1 class="article-hero__title">[[TITRE_ARTICLE]]</h1>
+
+        <p class="article-hero__subtitle">[[SOUS_TITRE]]</p>
+
+        <div class="article-hero__author">
+          <!-- Avatar : remplacer le div par une vraie <img> si disponible -->
+          <div style="
+            width:48px; height:48px; border-radius:50%;
+            background:linear-gradient(135deg,#C8622A,#E8A855);
+            display:flex; align-items:center; justify-content:center;
+            font-family:var(--font-display); font-size:1rem; font-weight:700;
+            color:white; flex-shrink:0; border:2px solid var(--color-border);"
+            role="img" aria-label="Avatar d'Alex Moreau">
+            AM
+          </div>
+          <div class="article-hero__author-info">
+            <p class="article-hero__author-name">Alex Moreau</p>
+            <div class="article-hero__author-details">
+              <time datetime="[[DATE_ISO]]">[[DATE_LISIBLE]]</time>
+              <span aria-hidden="true">·</span>
+              <span><i class="fa-regular fa-clock" aria-hidden="true"></i> [[TEMPS_LECTURE]] min de lecture</span>
+              <span aria-hidden="true">·</span>
+              <span><i class="fa-regular fa-eye" aria-hidden="true"></i> [[VUES]] vues</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Image de couverture -->
+      <div class="container">
+        <img
+          src="cover/cover.jpg"
+          alt="[[ALT_IMAGE_COUVERTURE]]"
+          class="article-hero__cover"
+          width="1280"
+          height="520"
+          loading="eager"
+        >
+      </div>
+    </header>
+
+    <!-- ARTICLE LAYOUT -->
+    <div class="article-layout">
+
+      <!-- CONTENU -->
+      <article class="article-body">
+        <div class="article-content" id="article-content">
+
+          <!--
+          =====================================================
+          VOTRE CONTENU ICI
+          =====================================================
+
+          Structure recommandée :
+
+          <p>Introduction...</p>
+
+          <h2 id="section-unique">Titre de section</h2>
+          <p>Contenu...</p>
+
+          <h3 id="sous-section">Sous-section</h3>
+          <p>Contenu...</p>
+
+          <pre><code>// Exemple de code
+const exemple = true;</code></pre>
+
+          <blockquote>
+            <p>Citation importante.</p>
+          </blockquote>
+
+          <img src="images/example.jpg" alt="Description de l'image" loading="lazy">
+
+          <h2 id="conclusion">Conclusion</h2>
+          <p>Conclusion...</p>
+
+          RÈGLES :
+          - Chaque <h2> et <h3> DOIT avoir un id unique (pour le scroll spy)
+          - Les id doivent correspondre au tableau "toc" dans metadata.json
+          - Utilisez des id en kebab-case sans accents
+          ===================================================== -->
+
+        </div>
+
+        <!-- Réactions -->
+        <div class="article-reactions" role="group" aria-label="Réactions à cet article">
+          <span class="article-reactions__label">Votre avis :</span>
+          <button class="reaction-btn" aria-label="J'aime" data-reaction="like">
+            <span class="reaction-btn__icon" aria-hidden="true">❤️</span>
+            <span class="reaction-btn__count">0</span>
+          </button>
+          <button class="reaction-btn" aria-label="Utile" data-reaction="useful">
+            <span class="reaction-btn__icon" aria-hidden="true">👍</span>
+            <span class="reaction-btn__count">0</span>
+          </button>
+          <button class="reaction-btn" aria-label="Sauvegarder" data-reaction="bookmark">
+            <span class="reaction-btn__icon" aria-hidden="true">🔖</span>
+            <span class="reaction-btn__count">0</span>
+          </button>
+          <button class="reaction-btn" aria-label="Commenter" data-reaction="comment">
+            <span class="reaction-btn__icon" aria-hidden="true">💬</span>
+            <span class="reaction-btn__count">0</span>
+          </button>
+        </div>
+
+        <!-- Tags -->
+        <div class="flex flex--wrap flex--gap-2 mt-6" role="list" aria-label="Tags">
+          <!-- <span class="badge badge--[[CATEGORIE_CLASSE]]" role="listitem">[[TAG]]</span> -->
+        </div>
+
+        <!-- Navigation entre articles -->
+        <nav class="mt-16" aria-label="Articles précédent et suivant" style="
+          display:grid; grid-template-columns:1fr 1fr; gap:var(--space-4);
+          padding-top:var(--space-8); border-top:1px solid var(--color-border);">
+
+          <!-- Laisser vide ou remplir avec les articles adjacents -->
+          <a href="#" class="card" style="padding:var(--space-5); border-radius:var(--radius-lg);">
+            <span class="text--label text-muted" style="font-size:var(--text-xs);">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Précédent
+            </span>
+            <p class="font-display font-bold mt-2" style="font-size:var(--text-sm); color:var(--color-text-primary);">
+              [[TITRE_ARTICLE_PRECEDENT]]
+            </p>
+          </a>
+
+          <a href="#" class="card" style="padding:var(--space-5); border-radius:var(--radius-lg); text-align:right;">
+            <span class="text--label text-muted" style="font-size:var(--text-xs);">
+              Suivant <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </span>
+            <p class="font-display font-bold mt-2" style="font-size:var(--text-sm); color:var(--color-text-primary);">
+              [[TITRE_ARTICLE_SUIVANT]]
+            </p>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- SIDEBAR -->
+      <aside class="article-sidebar" aria-label="Table des matières">
+        <nav class="toc" aria-label="Sommaire de l'article">
+          <p class="toc__title">
+            <i class="fa-solid fa-list" aria-hidden="true"></i>
+            Sommaire
+          </p>
+          <ol class="toc__list" role="list">
+            <!-- Généré automatiquement par reading-progress.js -->
+          </ol>
+          <div class="toc__divider" aria-hidden="true"></div>
+          <div class="toc__reading-time">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+            <span>[[TEMPS_LECTURE]] min de lecture</span>
+          </div>
+        </nav>
+
+        <!-- Partage -->
+        <div class="card mt-4" style="padding:var(--space-5);">
+          <p class="toc__title">
+            <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Partager
+          </p>
+          <div style="display:flex; gap:var(--space-2); margin-top:var(--space-3);">
+            <a href="https://twitter.com/intent/tweet?url=https://alexmoreau.dev/content/[[CATEGORIE]]/[[SLUG]]/"
+               class="btn btn--outline" style="flex:1; font-size:var(--text-xs);"
+               target="_blank" rel="noopener" aria-label="Partager sur X">
+              <i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X
+            </a>
+            <a href="https://linkedin.com/sharing/share-offsite/?url=https://alexmoreau.dev/content/[[CATEGORIE]]/[[SLUG]]/"
+               class="btn btn--outline" style="flex:1; font-size:var(--text-xs);"
+               target="_blank" rel="noopener" aria-label="Partager sur LinkedIn">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn
+            </a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="container mt-16 mb-24" style="max-width:var(--container-md);">
+      <div class="newsletter">
+        <div class="newsletter__content">
+          <span class="newsletter__icon" aria-hidden="true">✉️</span>
+          <h2 class="newsletter__title">Vous avez aimé cet article ?</h2>
+          <p class="newsletter__subtitle">
+            Abonnez-vous pour recevoir les prochaines publications directement dans votre boîte mail.
+          </p>
+          <div data-newsletter-form>
+            <div class="newsletter__form">
+              <label for="template-newsletter-email" class="sr-only">Adresse email</label>
+              <input
+                id="template-newsletter-email"
+                type="email"
+                class="newsletter__input"
+                placeholder="votre@email.fr"
+                autocomplete="email"
+                aria-required="true"
+              >
+              <button type="button" class="newsletter__submit">S'abonner</button>
+            </div>
+            <p class="newsletter__error" role="alert" aria-live="assertive"></p>
+            <p class="newsletter__success" aria-live="polite" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__brand-name">Alex<span>.</span>dev</p>
+          <p class="footer__brand-desc">Blog dédié au développement web moderne.</p>
+          <div class="footer__social" aria-label="Réseaux sociaux">
+            <a href="https://github.com/"   class="footer__social-link" aria-label="GitHub"   target="_blank" rel="noopener"><i class="fa-brands fa-github"     aria-hidden="true"></i></a>
+            <a href="https://linkedin.com/" class="footer__social-link" aria-label="LinkedIn"  target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://twitter.com/"  class="footer__social-link" aria-label="Twitter"   target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"  aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div>
+          <p class="footer__col-title">Contenu</p>
+          <ul class="footer__links">
+            <li><a href="../../../index.html#publications" class="footer__link">Publications</a></li>
+            <li><a href="../../../about.html"              class="footer__link">À propos</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__col-title">Contact</p>
+          <ul class="footer__links">
+            <li><a href="mailto:contact@alexmoreau.dev" class="footer__link">contact@alexmoreau.dev</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__col-title">Légal</p>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Confidentialité</a></li>
+            <li><a href="#" class="footer__link">Mentions légales</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2024 <span>Alex Moreau</span>. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Retour en haut de page">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <div class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="../../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "id": "[[SLUG-UNIQUE]]",
+  "title": "[[TITRE COMPLET DE LA PUBLICATION]]",
+  "slug": "[[url-friendly-slug]]",
+  "category": "[[article | technology | course]]",
+  "excerpt": "[[Résumé de 150-200 caractères affiché sur les cartes de la grille.]]",
+  "cover": "cover/cover.jpg",
+  "author": {
+    "name": "Alex Moreau",
+    "avatar": "../../../assets/images/avatars/alex.jpg",
+    "url": "../../../about.html"
+  },
+  "dates": {
+    "published": "[[YYYY-MM-DDTHH:MM:SS+02:00]]",
+    "updated":   "[[YYYY-MM-DDTHH:MM:SS+02:00]]"
+  },
+  "readTime": 0,
+  "tags": ["[[Tag1]]", "[[Tag2]]"],
+  "stats": {
+    "views":     0,
+    "likes":     0,
+    "bookmarks": 0,
+    "comments":  0
+  },
+  "featured": false,
+  "isNew": true,
+  "toc": [
+    { "id": "[[section-id]]", "label": "[[Titre de section]]", "level": 2 },
+    { "id": "[[sous-id]]",    "label": "[[Sous-section]]",      "level": 3 },
+    { "id": "conclusion",     "label": "Conclusion",             "level": 2 }
+  ]
+}
